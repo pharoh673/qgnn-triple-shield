@@ -1,24 +1,24 @@
-# qgnn-triple-shield
+# Permutation symmetry in quantum jet tagging
 
 A reproducible experiment testing whether a **permutation-equivariant** quantum graph/set
 network for jet tagging acts as a **triple shield** against three stresses applied at once:
 
 1. **Few training samples (N)** — does the symmetry-restricted hypothesis class generalize from less data?
-2. **Few qubits (n_qubits)** — does the equivariant model stay useful at 2–4 working qubits where a matched non-equivariant model collapses?
+2. **Few qubits (n_qubits)** — does the equivariant model stay useful at 2–4 working qubits compared with a matched non-equivariant model?
 3. **More noise (p)** — does the equivariant model degrade more gracefully, especially under temporally-correlated noise?
 
-We compare three models on JetNet binary jet tagging (gluon vs top):
+We compare three model families on JetNet binary jet tagging (gluon vs top):
 
 - **Equivariant quantum tagger** — shared per-particle circuit + symmetric pool (Quantum Deep Sets).
 - **Non-equivariant control** — same circuit but with positional encoding and concatenated readout, matched in total parameters.
 - **Classical PFN/Deep-Sets** baseline.
 
-We sweep `(N, n_qubits, noise) × {model}`, with 10–20 stratified replicates per cell, and report
+We sweep `(N, n_qubits, noise) × {model}`, with 10 or 20 replicates in 60 cells and only two in six additional cells, and report
 test ROC-AUC plus a barren-plateau gradient-variance diagnostic.
 
 ## Results at a glance
 
-840 training runs across the sweep. Full interpretation in **[RESULTS.md](RESULTS.md)**.
+The [saved sweep](results/results_full.csv) contains 840 runs in the main grid plus 12 additional rows, with 306 per quantum model and 120 per classical baseline. Full interpretation in **[RESULTS.md](RESULTS.md)**.
 
 **Headline:** at *equal parameter budget* the equivariant model beats the non-equivariant
 control on data efficiency and correlated-noise robustness; a larger unconstrained classical
